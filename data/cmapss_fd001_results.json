@@ -1,0 +1,923 @@
+{
+  "dataset": "NASA C-MAPSS FD001",
+  "n_train_engines": 100,
+  "n_test_engines": 100,
+  "window_size": 30,
+  "rul_cap": 125,
+  "n_features": 17,
+  "features": [
+    "op1",
+    "op2",
+    "s2",
+    "s3",
+    "s4",
+    "s6",
+    "s7",
+    "s8",
+    "s9",
+    "s11",
+    "s12",
+    "s13",
+    "s14",
+    "s15",
+    "s17",
+    "s20",
+    "s21"
+  ],
+  "best_model": "Hybrid_LSTM_Attention",
+  "benchmark": [
+    {
+      "model": "RandomForest",
+      "seeds": 5,
+      "val_rmse": 17.16,
+      "test_rmse_mean": 17.25,
+      "test_rmse_std": 0.12,
+      "test_mae_mean": 12.35,
+      "test_mae_std": 0.1,
+      "nasa_score": 671.2,
+      "ensemble_rmse": 17.23,
+      "ensemble_mae": 12.3,
+      "ensemble_score": 666.3
+    },
+    {
+      "model": "XGBoost",
+      "seeds": 5,
+      "val_rmse": 15.46,
+      "test_rmse_mean": 15.23,
+      "test_rmse_std": 0.11,
+      "test_mae_mean": 11.13,
+      "test_mae_std": 0.12,
+      "nasa_score": 416.0,
+      "ensemble_rmse": 15.16,
+      "ensemble_mae": 11.05,
+      "ensemble_score": 410.0
+    },
+    {
+      "model": "LSTM",
+      "seeds": 5,
+      "val_rmse": 11.96,
+      "test_rmse_mean": 13.51,
+      "test_rmse_std": 0.28,
+      "test_mae_mean": 10.04,
+      "test_mae_std": 0.25,
+      "nasa_score": 333.3,
+      "ensemble_rmse": 13.16,
+      "ensemble_mae": 9.73,
+      "ensemble_score": 311.2
+    },
+    {
+      "model": "CNN_LSTM",
+      "seeds": 5,
+      "val_rmse": 14.73,
+      "test_rmse_mean": 16.56,
+      "test_rmse_std": 1.34,
+      "test_mae_mean": 12.05,
+      "test_mae_std": 0.8,
+      "nasa_score": 739.4,
+      "ensemble_rmse": 14.37,
+      "ensemble_mae": 10.22,
+      "ensemble_score": 486.9
+    },
+    {
+      "model": "LSTM_Attention",
+      "seeds": 5,
+      "val_rmse": 12.12,
+      "test_rmse_mean": 13.12,
+      "test_rmse_std": 0.38,
+      "test_mae_mean": 9.65,
+      "test_mae_std": 0.41,
+      "nasa_score": 314.6,
+      "ensemble_rmse": 12.47,
+      "ensemble_mae": 9.17,
+      "ensemble_score": 267.7
+    },
+    {
+      "model": "Hybrid_LSTM",
+      "seeds": 5,
+      "val_rmse": 12.08,
+      "test_rmse_mean": 13.22,
+      "test_rmse_std": 0.2,
+      "test_mae_mean": 9.76,
+      "test_mae_std": 0.18,
+      "nasa_score": 309.6,
+      "ensemble_rmse": 12.83,
+      "ensemble_mae": 9.56,
+      "ensemble_score": 285.6
+    },
+    {
+      "model": "Hybrid_LSTM_Attention",
+      "seeds": 5,
+      "val_rmse": 12.36,
+      "test_rmse_mean": 12.8,
+      "test_rmse_std": 0.42,
+      "test_mae_mean": 9.48,
+      "test_mae_std": 0.34,
+      "nasa_score": 295.0,
+      "ensemble_rmse": 12.2,
+      "ensemble_mae": 9.18,
+      "ensemble_score": 256.1
+    }
+  ],
+  "test_engines": [
+    {
+      "engine_id": 1,
+      "true_rul_capped": 112.0,
+      "true_rul_raw": 112.0,
+      "pred_best": 116.43,
+      "pred_xgb": 115.76,
+      "pred_lstm": 117.83
+    },
+    {
+      "engine_id": 2,
+      "true_rul_capped": 98.0,
+      "true_rul_raw": 98.0,
+      "pred_best": 123.55,
+      "pred_xgb": 114.97,
+      "pred_lstm": 122.4
+    },
+    {
+      "engine_id": 3,
+      "true_rul_capped": 69.0,
+      "true_rul_raw": 69.0,
+      "pred_best": 48.0,
+      "pred_xgb": 56.36,
+      "pred_lstm": 48.0
+    },
+    {
+      "engine_id": 4,
+      "true_rul_capped": 82.0,
+      "true_rul_raw": 82.0,
+      "pred_best": 91.06,
+      "pred_xgb": 99.35,
+      "pred_lstm": 86.93
+    },
+    {
+      "engine_id": 5,
+      "true_rul_capped": 91.0,
+      "true_rul_raw": 91.0,
+      "pred_best": 102.77,
+      "pred_xgb": 87.0,
+      "pred_lstm": 104.47
+    },
+    {
+      "engine_id": 6,
+      "true_rul_capped": 93.0,
+      "true_rul_raw": 93.0,
+      "pred_best": 110.89,
+      "pred_xgb": 121.56,
+      "pred_lstm": 109.0
+    },
+    {
+      "engine_id": 7,
+      "true_rul_capped": 91.0,
+      "true_rul_raw": 91.0,
+      "pred_best": 112.49,
+      "pred_xgb": 93.88,
+      "pred_lstm": 107.28
+    },
+    {
+      "engine_id": 8,
+      "true_rul_capped": 95.0,
+      "true_rul_raw": 95.0,
+      "pred_best": 97.61,
+      "pred_xgb": 99.47,
+      "pred_lstm": 91.6
+    },
+    {
+      "engine_id": 9,
+      "true_rul_capped": 111.0,
+      "true_rul_raw": 111.0,
+      "pred_best": 122.16,
+      "pred_xgb": 113.34,
+      "pred_lstm": 121.33
+    },
+    {
+      "engine_id": 10,
+      "true_rul_capped": 96.0,
+      "true_rul_raw": 96.0,
+      "pred_best": 95.04,
+      "pred_xgb": 87.27,
+      "pred_lstm": 91.62
+    },
+    {
+      "engine_id": 11,
+      "true_rul_capped": 97.0,
+      "true_rul_raw": 97.0,
+      "pred_best": 92.79,
+      "pred_xgb": 95.06,
+      "pred_lstm": 78.9
+    },
+    {
+      "engine_id": 12,
+      "true_rul_capped": 124.0,
+      "true_rul_raw": 124.0,
+      "pred_best": 93.25,
+      "pred_xgb": 91.12,
+      "pred_lstm": 100.25
+    },
+    {
+      "engine_id": 13,
+      "true_rul_capped": 95.0,
+      "true_rul_raw": 95.0,
+      "pred_best": 86.07,
+      "pred_xgb": 80.47,
+      "pred_lstm": 78.55
+    },
+    {
+      "engine_id": 14,
+      "true_rul_capped": 107.0,
+      "true_rul_raw": 107.0,
+      "pred_best": 105.19,
+      "pred_xgb": 103.56,
+      "pred_lstm": 107.0
+    },
+    {
+      "engine_id": 15,
+      "true_rul_capped": 83.0,
+      "true_rul_raw": 83.0,
+      "pred_best": 104.71,
+      "pred_xgb": 104.88,
+      "pred_lstm": 109.06
+    },
+    {
+      "engine_id": 16,
+      "true_rul_capped": 84.0,
+      "true_rul_raw": 84.0,
+      "pred_best": 94.8,
+      "pred_xgb": 100.93,
+      "pred_lstm": 105.09
+    },
+    {
+      "engine_id": 17,
+      "true_rul_capped": 50.0,
+      "true_rul_raw": 50.0,
+      "pred_best": 49.9,
+      "pred_xgb": 45.25,
+      "pred_lstm": 53.26
+    },
+    {
+      "engine_id": 18,
+      "true_rul_capped": 28.0,
+      "true_rul_raw": 28.0,
+      "pred_best": 24.21,
+      "pred_xgb": 35.0,
+      "pred_lstm": 27.21
+    },
+    {
+      "engine_id": 19,
+      "true_rul_capped": 87.0,
+      "true_rul_raw": 87.0,
+      "pred_best": 93.69,
+      "pred_xgb": 90.69,
+      "pred_lstm": 98.32
+    },
+    {
+      "engine_id": 20,
+      "true_rul_capped": 16.0,
+      "true_rul_raw": 16.0,
+      "pred_best": 15.33,
+      "pred_xgb": 13.12,
+      "pred_lstm": 17.2
+    },
+    {
+      "engine_id": 21,
+      "true_rul_capped": 57.0,
+      "true_rul_raw": 57.0,
+      "pred_best": 63.07,
+      "pred_xgb": 63.71,
+      "pred_lstm": 74.12
+    },
+    {
+      "engine_id": 22,
+      "true_rul_capped": 111.0,
+      "true_rul_raw": 111.0,
+      "pred_best": 121.62,
+      "pred_xgb": 121.13,
+      "pred_lstm": 122.9
+    },
+    {
+      "engine_id": 23,
+      "true_rul_capped": 113.0,
+      "true_rul_raw": 113.0,
+      "pred_best": 118.87,
+      "pred_xgb": 112.16,
+      "pred_lstm": 122.34
+    },
+    {
+      "engine_id": 24,
+      "true_rul_capped": 20.0,
+      "true_rul_raw": 20.0,
+      "pred_best": 20.34,
+      "pred_xgb": 21.68,
+      "pred_lstm": 21.48
+    },
+    {
+      "engine_id": 25,
+      "true_rul_capped": 125.0,
+      "true_rul_raw": 145.0,
+      "pred_best": 113.71,
+      "pred_xgb": 113.03,
+      "pred_lstm": 114.56
+    },
+    {
+      "engine_id": 26,
+      "true_rul_capped": 119.0,
+      "true_rul_raw": 119.0,
+      "pred_best": 114.31,
+      "pred_xgb": 111.3,
+      "pred_lstm": 115.6
+    },
+    {
+      "engine_id": 27,
+      "true_rul_capped": 66.0,
+      "true_rul_raw": 66.0,
+      "pred_best": 86.24,
+      "pred_xgb": 103.36,
+      "pred_lstm": 91.95
+    },
+    {
+      "engine_id": 28,
+      "true_rul_capped": 97.0,
+      "true_rul_raw": 97.0,
+      "pred_best": 109.97,
+      "pred_xgb": 99.85,
+      "pred_lstm": 115.73
+    },
+    {
+      "engine_id": 29,
+      "true_rul_capped": 90.0,
+      "true_rul_raw": 90.0,
+      "pred_best": 104.61,
+      "pred_xgb": 99.34,
+      "pred_lstm": 103.33
+    },
+    {
+      "engine_id": 30,
+      "true_rul_capped": 115.0,
+      "true_rul_raw": 115.0,
+      "pred_best": 100.67,
+      "pred_xgb": 91.68,
+      "pred_lstm": 103.44
+    },
+    {
+      "engine_id": 31,
+      "true_rul_capped": 8.0,
+      "true_rul_raw": 8.0,
+      "pred_best": 10.76,
+      "pred_xgb": 10.22,
+      "pred_lstm": 11.35
+    },
+    {
+      "engine_id": 32,
+      "true_rul_capped": 48.0,
+      "true_rul_raw": 48.0,
+      "pred_best": 51.12,
+      "pred_xgb": 49.72,
+      "pred_lstm": 56.53
+    },
+    {
+      "engine_id": 33,
+      "true_rul_capped": 106.0,
+      "true_rul_raw": 106.0,
+      "pred_best": 116.4,
+      "pred_xgb": 106.88,
+      "pred_lstm": 113.22
+    },
+    {
+      "engine_id": 34,
+      "true_rul_capped": 7.0,
+      "true_rul_raw": 7.0,
+      "pred_best": 7.08,
+      "pred_xgb": 5.95,
+      "pred_lstm": 6.95
+    },
+    {
+      "engine_id": 35,
+      "true_rul_capped": 11.0,
+      "true_rul_raw": 11.0,
+      "pred_best": 14.59,
+      "pred_xgb": 13.96,
+      "pred_lstm": 13.85
+    },
+    {
+      "engine_id": 36,
+      "true_rul_capped": 19.0,
+      "true_rul_raw": 19.0,
+      "pred_best": 25.95,
+      "pred_xgb": 18.75,
+      "pred_lstm": 27.51
+    },
+    {
+      "engine_id": 37,
+      "true_rul_capped": 21.0,
+      "true_rul_raw": 21.0,
+      "pred_best": 19.54,
+      "pred_xgb": 36.65,
+      "pred_lstm": 19.2
+    },
+    {
+      "engine_id": 38,
+      "true_rul_capped": 50.0,
+      "true_rul_raw": 50.0,
+      "pred_best": 57.95,
+      "pred_xgb": 51.13,
+      "pred_lstm": 58.44
+    },
+    {
+      "engine_id": 39,
+      "true_rul_capped": 125.0,
+      "true_rul_raw": 142.0,
+      "pred_best": 122.17,
+      "pred_xgb": 116.82,
+      "pred_lstm": 123.47
+    },
+    {
+      "engine_id": 40,
+      "true_rul_capped": 28.0,
+      "true_rul_raw": 28.0,
+      "pred_best": 35.26,
+      "pred_xgb": 32.58,
+      "pred_lstm": 34.41
+    },
+    {
+      "engine_id": 41,
+      "true_rul_capped": 18.0,
+      "true_rul_raw": 18.0,
+      "pred_best": 20.74,
+      "pred_xgb": 27.83,
+      "pred_lstm": 16.68
+    },
+    {
+      "engine_id": 42,
+      "true_rul_capped": 10.0,
+      "true_rul_raw": 10.0,
+      "pred_best": 9.74,
+      "pred_xgb": 10.06,
+      "pred_lstm": 7.45
+    },
+    {
+      "engine_id": 43,
+      "true_rul_capped": 59.0,
+      "true_rul_raw": 59.0,
+      "pred_best": 61.55,
+      "pred_xgb": 84.8,
+      "pred_lstm": 58.3
+    },
+    {
+      "engine_id": 44,
+      "true_rul_capped": 109.0,
+      "true_rul_raw": 109.0,
+      "pred_best": 112.59,
+      "pred_xgb": 102.32,
+      "pred_lstm": 110.13
+    },
+    {
+      "engine_id": 45,
+      "true_rul_capped": 114.0,
+      "true_rul_raw": 114.0,
+      "pred_best": 91.1,
+      "pred_xgb": 75.32,
+      "pred_lstm": 80.69
+    },
+    {
+      "engine_id": 46,
+      "true_rul_capped": 47.0,
+      "true_rul_raw": 47.0,
+      "pred_best": 43.85,
+      "pred_xgb": 39.64,
+      "pred_lstm": 45.97
+    },
+    {
+      "engine_id": 47,
+      "true_rul_capped": 125.0,
+      "true_rul_raw": 135.0,
+      "pred_best": 109.97,
+      "pred_xgb": 105.13,
+      "pred_lstm": 109.95
+    },
+    {
+      "engine_id": 48,
+      "true_rul_capped": 92.0,
+      "true_rul_raw": 92.0,
+      "pred_best": 109.01,
+      "pred_xgb": 117.28,
+      "pred_lstm": 104.34
+    },
+    {
+      "engine_id": 49,
+      "true_rul_capped": 21.0,
+      "true_rul_raw": 21.0,
+      "pred_best": 18.26,
+      "pred_xgb": 15.44,
+      "pred_lstm": 19.59
+    },
+    {
+      "engine_id": 50,
+      "true_rul_capped": 79.0,
+      "true_rul_raw": 79.0,
+      "pred_best": 97.33,
+      "pred_xgb": 105.02,
+      "pred_lstm": 92.87
+    },
+    {
+      "engine_id": 51,
+      "true_rul_capped": 114.0,
+      "true_rul_raw": 114.0,
+      "pred_best": 105.75,
+      "pred_xgb": 104.35,
+      "pred_lstm": 106.23
+    },
+    {
+      "engine_id": 52,
+      "true_rul_capped": 29.0,
+      "true_rul_raw": 29.0,
+      "pred_best": 34.05,
+      "pred_xgb": 27.59,
+      "pred_lstm": 35.63
+    },
+    {
+      "engine_id": 53,
+      "true_rul_capped": 26.0,
+      "true_rul_raw": 26.0,
+      "pred_best": 29.18,
+      "pred_xgb": 28.05,
+      "pred_lstm": 32.46
+    },
+    {
+      "engine_id": 54,
+      "true_rul_capped": 97.0,
+      "true_rul_raw": 97.0,
+      "pred_best": 115.91,
+      "pred_xgb": 116.87,
+      "pred_lstm": 119.81
+    },
+    {
+      "engine_id": 55,
+      "true_rul_capped": 125.0,
+      "true_rul_raw": 137.0,
+      "pred_best": 114.55,
+      "pred_xgb": 101.75,
+      "pred_lstm": 116.56
+    },
+    {
+      "engine_id": 56,
+      "true_rul_capped": 15.0,
+      "true_rul_raw": 15.0,
+      "pred_best": 17.33,
+      "pred_xgb": 15.07,
+      "pred_lstm": 18.15
+    },
+    {
+      "engine_id": 57,
+      "true_rul_capped": 103.0,
+      "true_rul_raw": 103.0,
+      "pred_best": 109.98,
+      "pred_xgb": 91.89,
+      "pred_lstm": 108.55
+    },
+    {
+      "engine_id": 58,
+      "true_rul_capped": 37.0,
+      "true_rul_raw": 37.0,
+      "pred_best": 47.41,
+      "pred_xgb": 54.75,
+      "pred_lstm": 45.47
+    },
+    {
+      "engine_id": 59,
+      "true_rul_capped": 114.0,
+      "true_rul_raw": 114.0,
+      "pred_best": 107.68,
+      "pred_xgb": 122.9,
+      "pred_lstm": 110.43
+    },
+    {
+      "engine_id": 60,
+      "true_rul_capped": 100.0,
+      "true_rul_raw": 100.0,
+      "pred_best": 115.23,
+      "pred_xgb": 104.49,
+      "pred_lstm": 114.89
+    },
+    {
+      "engine_id": 61,
+      "true_rul_capped": 21.0,
+      "true_rul_raw": 21.0,
+      "pred_best": 19.42,
+      "pred_xgb": 24.58,
+      "pred_lstm": 20.17
+    },
+    {
+      "engine_id": 62,
+      "true_rul_capped": 54.0,
+      "true_rul_raw": 54.0,
+      "pred_best": 45.21,
+      "pred_xgb": 43.01,
+      "pred_lstm": 45.38
+    },
+    {
+      "engine_id": 63,
+      "true_rul_capped": 72.0,
+      "true_rul_raw": 72.0,
+      "pred_best": 79.06,
+      "pred_xgb": 90.63,
+      "pred_lstm": 78.03
+    },
+    {
+      "engine_id": 64,
+      "true_rul_capped": 28.0,
+      "true_rul_raw": 28.0,
+      "pred_best": 22.09,
+      "pred_xgb": 37.34,
+      "pred_lstm": 22.95
+    },
+    {
+      "engine_id": 65,
+      "true_rul_capped": 125.0,
+      "true_rul_raw": 128.0,
+      "pred_best": 120.47,
+      "pred_xgb": 117.79,
+      "pred_lstm": 123.24
+    },
+    {
+      "engine_id": 66,
+      "true_rul_capped": 14.0,
+      "true_rul_raw": 14.0,
+      "pred_best": 20.3,
+      "pred_xgb": 17.82,
+      "pred_lstm": 22.16
+    },
+    {
+      "engine_id": 67,
+      "true_rul_capped": 77.0,
+      "true_rul_raw": 77.0,
+      "pred_best": 118.41,
+      "pred_xgb": 96.92,
+      "pred_lstm": 117.21
+    },
+    {
+      "engine_id": 68,
+      "true_rul_capped": 8.0,
+      "true_rul_raw": 8.0,
+      "pred_best": 9.59,
+      "pred_xgb": 6.88,
+      "pred_lstm": 9.91
+    },
+    {
+      "engine_id": 69,
+      "true_rul_capped": 121.0,
+      "true_rul_raw": 121.0,
+      "pred_best": 119.72,
+      "pred_xgb": 112.08,
+      "pred_lstm": 119.26
+    },
+    {
+      "engine_id": 70,
+      "true_rul_capped": 94.0,
+      "true_rul_raw": 94.0,
+      "pred_best": 102.35,
+      "pred_xgb": 101.42,
+      "pred_lstm": 98.93
+    },
+    {
+      "engine_id": 71,
+      "true_rul_capped": 118.0,
+      "true_rul_raw": 118.0,
+      "pred_best": 116.13,
+      "pred_xgb": 103.75,
+      "pred_lstm": 115.94
+    },
+    {
+      "engine_id": 72,
+      "true_rul_capped": 50.0,
+      "true_rul_raw": 50.0,
+      "pred_best": 63.04,
+      "pred_xgb": 87.0,
+      "pred_lstm": 62.74
+    },
+    {
+      "engine_id": 73,
+      "true_rul_capped": 125.0,
+      "true_rul_raw": 131.0,
+      "pred_best": 114.62,
+      "pred_xgb": 120.74,
+      "pred_lstm": 113.96
+    },
+    {
+      "engine_id": 74,
+      "true_rul_capped": 125.0,
+      "true_rul_raw": 126.0,
+      "pred_best": 107.66,
+      "pred_xgb": 97.16,
+      "pred_lstm": 109.59
+    },
+    {
+      "engine_id": 75,
+      "true_rul_capped": 113.0,
+      "true_rul_raw": 113.0,
+      "pred_best": 111.81,
+      "pred_xgb": 97.13,
+      "pred_lstm": 109.18
+    },
+    {
+      "engine_id": 76,
+      "true_rul_capped": 10.0,
+      "true_rul_raw": 10.0,
+      "pred_best": 9.34,
+      "pred_xgb": 9.72,
+      "pred_lstm": 8.94
+    },
+    {
+      "engine_id": 77,
+      "true_rul_capped": 34.0,
+      "true_rul_raw": 34.0,
+      "pred_best": 29.57,
+      "pred_xgb": 50.63,
+      "pred_lstm": 28.44
+    },
+    {
+      "engine_id": 78,
+      "true_rul_capped": 107.0,
+      "true_rul_raw": 107.0,
+      "pred_best": 119.74,
+      "pred_xgb": 119.4,
+      "pred_lstm": 124.8
+    },
+    {
+      "engine_id": 79,
+      "true_rul_capped": 63.0,
+      "true_rul_raw": 63.0,
+      "pred_best": 86.41,
+      "pred_xgb": 99.06,
+      "pred_lstm": 100.62
+    },
+    {
+      "engine_id": 80,
+      "true_rul_capped": 90.0,
+      "true_rul_raw": 90.0,
+      "pred_best": 103.03,
+      "pred_xgb": 96.71,
+      "pred_lstm": 99.99
+    },
+    {
+      "engine_id": 81,
+      "true_rul_capped": 8.0,
+      "true_rul_raw": 8.0,
+      "pred_best": 9.32,
+      "pred_xgb": 6.78,
+      "pred_lstm": 8.75
+    },
+    {
+      "engine_id": 82,
+      "true_rul_capped": 9.0,
+      "true_rul_raw": 9.0,
+      "pred_best": 9.64,
+      "pred_xgb": 6.71,
+      "pred_lstm": 9.88
+    },
+    {
+      "engine_id": 83,
+      "true_rul_capped": 125.0,
+      "true_rul_raw": 137.0,
+      "pred_best": 122.97,
+      "pred_xgb": 115.3,
+      "pred_lstm": 123.7
+    },
+    {
+      "engine_id": 84,
+      "true_rul_capped": 58.0,
+      "true_rul_raw": 58.0,
+      "pred_best": 77.76,
+      "pred_xgb": 62.49,
+      "pred_lstm": 78.54
+    },
+    {
+      "engine_id": 85,
+      "true_rul_capped": 118.0,
+      "true_rul_raw": 118.0,
+      "pred_best": 124.47,
+      "pred_xgb": 121.31,
+      "pred_lstm": 123.97
+    },
+    {
+      "engine_id": 86,
+      "true_rul_capped": 89.0,
+      "true_rul_raw": 89.0,
+      "pred_best": 114.22,
+      "pred_xgb": 88.6,
+      "pred_lstm": 119.42
+    },
+    {
+      "engine_id": 87,
+      "true_rul_capped": 116.0,
+      "true_rul_raw": 116.0,
+      "pred_best": 112.06,
+      "pred_xgb": 112.65,
+      "pred_lstm": 119.89
+    },
+    {
+      "engine_id": 88,
+      "true_rul_capped": 115.0,
+      "true_rul_raw": 115.0,
+      "pred_best": 118.53,
+      "pred_xgb": 124.69,
+      "pred_lstm": 115.7
+    },
+    {
+      "engine_id": 89,
+      "true_rul_capped": 125.0,
+      "true_rul_raw": 136.0,
+      "pred_best": 114.33,
+      "pred_xgb": 100.2,
+      "pred_lstm": 113.68
+    },
+    {
+      "engine_id": 90,
+      "true_rul_capped": 28.0,
+      "true_rul_raw": 28.0,
+      "pred_best": 32.51,
+      "pred_xgb": 32.54,
+      "pred_lstm": 33.39
+    },
+    {
+      "engine_id": 91,
+      "true_rul_capped": 38.0,
+      "true_rul_raw": 38.0,
+      "pred_best": 28.86,
+      "pred_xgb": 28.76,
+      "pred_lstm": 27.21
+    },
+    {
+      "engine_id": 92,
+      "true_rul_capped": 20.0,
+      "true_rul_raw": 20.0,
+      "pred_best": 25.44,
+      "pred_xgb": 18.82,
+      "pred_lstm": 25.87
+    },
+    {
+      "engine_id": 93,
+      "true_rul_capped": 85.0,
+      "true_rul_raw": 85.0,
+      "pred_best": 50.79,
+      "pred_xgb": 43.48,
+      "pred_lstm": 50.98
+    },
+    {
+      "engine_id": 94,
+      "true_rul_capped": 55.0,
+      "true_rul_raw": 55.0,
+      "pred_best": 65.64,
+      "pred_xgb": 79.07,
+      "pred_lstm": 61.28
+    },
+    {
+      "engine_id": 95,
+      "true_rul_capped": 125.0,
+      "true_rul_raw": 128.0,
+      "pred_best": 113.66,
+      "pred_xgb": 112.26,
+      "pred_lstm": 112.78
+    },
+    {
+      "engine_id": 96,
+      "true_rul_capped": 125.0,
+      "true_rul_raw": 137.0,
+      "pred_best": 111.78,
+      "pred_xgb": 119.73,
+      "pred_lstm": 110.05
+    },
+    {
+      "engine_id": 97,
+      "true_rul_capped": 82.0,
+      "true_rul_raw": 82.0,
+      "pred_best": 94.83,
+      "pred_xgb": 96.8,
+      "pred_lstm": 94.05
+    },
+    {
+      "engine_id": 98,
+      "true_rul_capped": 59.0,
+      "true_rul_raw": 59.0,
+      "pred_best": 75.28,
+      "pred_xgb": 96.95,
+      "pred_lstm": 71.83
+    },
+    {
+      "engine_id": 99,
+      "true_rul_capped": 117.0,
+      "true_rul_raw": 117.0,
+      "pred_best": 114.23,
+      "pred_xgb": 118.31,
+      "pred_lstm": 119.14
+    },
+    {
+      "engine_id": 100,
+      "true_rul_capped": 20.0,
+      "true_rul_raw": 20.0,
+      "pred_best": 19.42,
+      "pred_xgb": 25.18,
+      "pred_lstm": 19.66
+    }
+  ]
+}

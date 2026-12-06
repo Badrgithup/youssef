@@ -1,0 +1,8 @@
+# Dependencies & build caches
+node_modules/
+portfolio-sdf/node_modules/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+*.log
